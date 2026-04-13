@@ -29,7 +29,6 @@ type RuntimeConfig struct {
 	// set of strings which are illegal for label keys on rules
 	ReservedLabelKeys             map[string]struct{}
 	NotificationSettingsValidator func(ctx context.Context, receiver string) (bool, error)
-	EnableRuleChains              bool
 	ResolveRuleRef                func(ctx context.Context, uid string) (RuleRef, bool, error)
 	// ResolveRuleChainMemberships is used by RuleChain CREATE/UPDATE admission validation to
 	// resolve membership for all rule refs in the incoming RuleChain object in one call.

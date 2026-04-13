@@ -467,7 +467,6 @@ func baseRuleChain() *v1.RuleChain {
 
 func ruleChainRuntimeConfig() config.RuntimeConfig {
 	cfg := makeDefaultRuntimeConfig()
-	cfg.EnableRuleChains = true
 	cfg.ResolveRuleRef = func(ctx context.Context, uid string) (config.RuleRef, bool, error) {
 		switch uid {
 		case "rec-1", "rec-2", "alert-1":

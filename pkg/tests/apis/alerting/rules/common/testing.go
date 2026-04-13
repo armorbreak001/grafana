@@ -51,12 +51,7 @@ func NewRuleChainClient(t *testing.T, user apis.User) *apis.TypedClient[v0alpha1
 }
 
 func GetTestHelperWithRuleChains(t *testing.T) *apis.K8sTestHelper {
-	return apis.NewK8sTestHelper(t, testinfra.GrafanaOpts{
-		EnableFeatureToggles: []string{
-			"kubernetesAlertingRules",
-			"alertingRuleChains",
-		},
-	})
+	return apis.NewK8sTestHelper(t, testinfra.GrafanaOpts{})
 }
 
 func NewFolderClient(t *testing.T, user apis.User) *apis.TypedClient[folders.Folder, folders.FolderList] {

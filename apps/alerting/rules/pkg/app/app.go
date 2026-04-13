@@ -66,10 +66,7 @@ func buildKindValidator(kind resource.Kind, cfg config.RuntimeConfig) *simple.Va
 	case "RecordingRule":
 		return recordingrule.NewValidator(cfg)
 	case "RuleChain":
-		if cfg.EnableRuleChains {
-			return rulechain.NewValidator(cfg)
-		}
-		return &simple.Validator{}
+		return rulechain.NewValidator(cfg)
 	}
 	return nil
 }
@@ -81,10 +78,7 @@ func buildKindMutator(kind resource.Kind, cfg config.RuntimeConfig) *simple.Muta
 	case "RecordingRule":
 		return recordingrule.NewMutator(cfg)
 	case "RuleChain":
-		if cfg.EnableRuleChains {
-			return rulechain.NewMutator(cfg)
-		}
-		return &simple.Mutator{}
+		return rulechain.NewMutator(cfg)
 	}
 	return nil
 }

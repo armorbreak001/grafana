@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/open-feature/go-sdk/openfeature"
 	"k8s.io/apiserver/pkg/endpoints/request"
 	restclient "k8s.io/client-go/rest"
 
@@ -30,7 +29,6 @@ import (
 	"github.com/grafana/grafana/pkg/registry/apps/alerting/rules/rulechain"
 	"github.com/grafana/grafana/pkg/services/apiserver/appinstaller"
 	reqns "github.com/grafana/grafana/pkg/services/apiserver/endpoints/request"
-	"github.com/grafana/grafana/pkg/services/featuremgmt"
 	"github.com/grafana/grafana/pkg/services/ngalert"
 	ngmodels "github.com/grafana/grafana/pkg/services/ngalert/models"
 	"github.com/grafana/grafana/pkg/services/ngalert/notifier"
@@ -64,14 +62,7 @@ func RegisterAppInstaller(
 		ng:  ng,
 	}
 
-	featureClient := openfeature.NewDefaultClient()
 	namespacer := reqns.GetNamespaceMapper(cfg)
-	enableRuleChains := featureClient.Boolean(
-		context.Background(),
-		featuremgmt.FlagAlertingRuleChains,
-		false,
-		openfeature.TransactionContext(context.Background()),
-	)
 
 	// The clientGenerator blocks until the apiserver is ready, so calling it
 	// during registration would deadlock. Create the client lazily on first
@@ -113,7 +104,7 @@ func RegisterAppInstaller(
 	// informer cache in PR 2 / future work to make membership lookups O(1).
 	resolveRuleChainMemberships := func(ctx context.Context, uids []string) (map[string]rulesAppConfig.RuleChainMembership, error) {
 		memberships := make(map[string]rulesAppConfig.RuleChainMembership, len(uids))
-		if !enableRuleChains || len(uids) == 0 {
+		if len(uids) == 0 {
 			for _, uid := range uids {
 				memberships[uid] = rulesAppConfig.RuleChainMembership{}
 			}
@@ -197,7 +188,7 @@ func RegisterAppInstaller(
 		},
 		BaseEvaluationInterval: ng.Cfg.UnifiedAlerting.BaseInterval,
 		ReservedLabelKeys:      ngmodels.LabelsUserCannotSpecify,
-		EnableRuleChains:       enableRuleChains,
+
 		// TODO: ResolveRuleRef currently uses the legacy RuleStore (GetAlertRuleByUID).
 		// In the legacy model, both alert rules and recording rules live in the same
 		// alert_rule table, so this query covers both rule types referenced by a RuleChain.
