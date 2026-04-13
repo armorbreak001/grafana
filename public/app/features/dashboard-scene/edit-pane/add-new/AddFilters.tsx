@@ -4,7 +4,7 @@ import { t } from '@grafana/i18n';
 import { sceneGraph, SceneVariableSet } from '@grafana/scenes';
 
 import { type DashboardScene } from '../../scene/DashboardScene';
-import { getNextAvailableId, getVariableScene } from '../../settings/variables/utils';
+import { ADHOC_VARIABLE_TYPE, getNextAvailableId, getVariableScene } from '../../settings/variables/utils';
 import { DashboardInteractions } from '../../utils/interactions';
 import { dashboardEditActions } from '../shared';
 
@@ -18,7 +18,7 @@ export function openAddFilterPane(dashboard: DashboardScene) {
   }
 
   const name = 'filter';
-  const type = 'adhoc';
+  const type = ADHOC_VARIABLE_TYPE;
   const newVar = getVariableScene(type, { name: getNextAvailableId(name, variablesSet.state.variables ?? []) });
   dashboardEditActions.addVariable({ source: variablesSet, addedObject: newVar });
   dashboard.state.editPane.selectObject(newVar, { force: true, multi: false });
